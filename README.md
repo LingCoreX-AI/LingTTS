@@ -22,6 +22,7 @@ LingTTS 是一款面向端侧的神经网络语音合成模型，在 ESP32-S3 �
 
 - **中文韵律改善**：优化停顿、节奏与顿挫，让日常表达更加自然。
 - **多音字及声调错误率降低30%**。
+- **精简 SDK 包**：移除可选的完整版词典，保留配套默认词典。
 
 [更新说明](releases/v0.4.0.md) · [下载 SDK 和体验固件](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0)
 

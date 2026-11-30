@@ -10,6 +10,7 @@ LingTTS is a neural text-to-speech model for offline Chinese and English speech 
 
 - **Improved Mandarin prosody:** more natural pauses, rhythm and phrasing.
 - **30% fewer polyphonic-character and tone errors.**
+- **Smaller SDK package:** omit the optional full dictionary and retain the matching default dictionary.
 
 [Release notes](releases/v0.4.0.md) · [Download SDK and demo firmware](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0)
 
