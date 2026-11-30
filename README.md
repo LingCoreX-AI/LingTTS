@@ -13,24 +13,17 @@
 
 LingTTS 是一款面向端侧的神经网络语音合成模型，在 ESP32-S3 级别的芯片上，即可实现高质量中文和英文语音合成。完全离线运行，无需云端服务，让低成本设备也能自然开口。
 
-在线试听：<https://edge.lingcorex.cn>（服务器上跑的是同一份 C 代码和模型，编译成了 PC 版）
+在线试听：<https://edge.lingcorex.cn>（PC版演示，版本以演示站说明为准）
 
-当前版本 **0.3.0-rc1（社区版）**（现有0.2.0-rc2仍可下载）。社区版免费，示例代码 MIT；核心库和模型适用独立的社区许可，见[授权](#授权)。
+当前版本 **0.4.0（社区版）**（旧版本仍可下载）。社区版免费，示例代码 MIT；核心库和模型适用独立的社区许可，见[授权](#授权)。
 
 
-## 本次更新：英语语言资源
+## 0.4.0 更新
 
-英语模型 **1.1.0**，美式英语女声A。沿用中文版SDK目录、接口、hello和热点例程。
-既有中文0.2.0-rc2发布保留；本次统一更新的发布状态见[v0.3.0-rc1说明](releases/v0.3.0-rc1.md)。
+- **中文韵律改善**：优化停顿、节奏与顿挫，让日常表达更加自然。
+- **多音字及声调错误率降低30%**。
 
-试听：[英文短句](samples/english-short.wav) · [英文故事](samples/english-story.wav)。音频为真实ESP32-S3完整文本合成。
-英语模型1.61MB；无PSRAM完整文本板测RTF0.580、首PCM中位233ms、工作区约206KiB。
-见[英语版集成](docs/英语版集成.md)和[英语资源与性能](docs/英语资源与性能.md)。
-
-通用SDK用 `./scripts/get-sdk.sh` 或 `scripts/Get-LingTTSSdk.ps1` 下载；英语只需额外下载独立资源包。
-本版一个英语音色；不支持中英混合朗读，姓名及多音词可能读错。
-
-**2026-11-26 修复重打包：**版本仍为 `0.3.0-rc1`，已修复 `LingTTS`、`TTS`、`CPU` 等英文缩写的字母朗读。原包用户请重新下载通用 SDK 或体验固件；英语资源包继续复用。
+[更新说明](releases/v0.4.0.md) · [下载 SDK 和体验固件](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0)
 
 ## ESP32-S3 离线中英文语音合成
 
@@ -40,11 +33,11 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 
 接收中文文本，适合朗读故事、短文、说明文字和设备信息。
 
-**先听效果：**[中文短句](samples/mandarin-short.wav) · [中文童话](samples/mandarin-story.wav) · [在线输入中文](https://edge.lingcorex.cn/#listen)。WAV 样例由普通话女声 A 合成；在线试听运行 PC 版。
+**先听效果：**[中文短句](samples/mandarin-short.wav) · [中文童话](samples/mandarin-story.wav) · [在线输入中文](https://edge.lingcorex.cn/#listen)。WAV为此前版本的普通话女声A样例；在线试听运行独立部署的PC版。
 
 - **模型资源**：单音色模型 1.83 MB，模型加裁剪词典约 2.38 MB。
-- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.419～0.440（PSRAM）**，本次发布版三句实测。
-- **音色**：普通话女声 A、女声 B；默认使用女声 A，女声 B 为独立模型资源。
+- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.416～0.439（PSRAM）**，本次发布版三句实测。
+- **音色**：普通话女声 A、女声 B；默认使用中文模型1.1.1，女声B为旧版独立模型资源。
 
 ### 英文
 
@@ -53,10 +46,10 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 **先听效果：**[英文短句](samples/english-short.wav) · [英文故事](samples/english-story.wav)。这两个 WAV 样例由真实 ESP32-S3 从文本合成。
 
 - **模型资源**：英语模型 1.61 MB，精简词典约 95 KB，合计约 **1.71 MB**。
-- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.390～0.397（PSRAM）**，本次发布版三句实测；独立完整文本测试的 RTF 中位数为 **0.580（无 PSRAM）**。
+- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.391～0.398（PSRAM）**，本次发布版三句实测；独立完整文本测试的 RTF 中位数为 **0.580（无 PSRAM）**。
 - **音色**：一个美式英语女声 A。额外下载英语资源包，成套替换模型与词典，共用 hello 和 web_demo。
 
-两种语言的试听文本不同，速度数据用于说明各自运行情况；详情见[实机验收](releases/v0.3.0-rc1-validation.md)和[英语资源与性能](docs/英语资源与性能.md)。RTF 越小越快，小于 1 即快于实时。
+两种语言的试听文本不同，速度数据用于说明各自运行情况；详情见[实机验收](releases/v0.4.0-validation.md)和[英语资源与性能](docs/英语资源与性能.md)。RTF 越小越快，小于 1 即快于实时。
 
 **离线与授权：**两种语言均无需联网合成。示例代码采用 MIT 许可，核心库、模型和词典采用独立社区许可；商业部署需书面授权。
 
@@ -72,7 +65,7 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 
 ### 英文音色
 
-提供一个**美式英语女声 A**，英语模型版本 **1.1.0**。从 [v0.3.0-rc1 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.3.0-rc1) 下载 `lingtts-resources-en-US-1.1.0-community.tar.gz`。
+提供一个**美式英语女声 A**，英语模型版本 **1.1.0**。从 [v0.4.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0) 下载 `lingtts-resources-en-US-1.1.0-community.tar.gz`。
 
 升级到通用 SDK 后，按[英语资源切换](docs/英语资源切换.md)成套替换模型和词典，无需更换应用或修改 hello / web_demo。英语女声 A 与中文女声 A 是不同的语言模型；当前不支持中英混合朗读或运行时双语言包自动管理。
 
@@ -151,7 +144,7 @@ lingtts_engine_set_speed(e, 0.8f);
 
 ## 规格
 
-下表为中文0.2.0版本的历史板测；本次中英文通用SDK的[实机验收](releases/v0.3.0-rc1-validation.md)另列。ESP32-S3 N16R8 · 240 MHz · ESP-IDF 5.5.6。
+下表为中文0.2.0版本的历史板测；本次中英文通用SDK的[实机验收](releases/v0.4.0-validation.md)另列。ESP32-S3 N16R8 · 240 MHz · ESP-IDF 5.5.6。
 
 | | |
 |---|---|
