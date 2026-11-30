@@ -14,6 +14,7 @@ else()
                         "解压后在包里的 examples/ 目录构建本示例。")
 endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+set(PROJECT_VER "0.4.0")
 project(lingtts_hello)
 
 # idf.py flash 时把模型和词典写进 lingtts_model / lingtts_fe 分区；

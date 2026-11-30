@@ -1,3 +1,5 @@
+本文件沿用旧版接口说明；旧模型资源大小、内存、速度和板测数据仅为历史参考。本版参数和实机结果见 releases/v0.4.0-validation.md。
+
 # LingTTS API 参考（0.3.0-rc1）
 
 应用只需要 `#include "lingtts_engine.h"`。它包含了 `lingtts.h`，常量、错误码和下面列出的几个工具函数在那里定义。
