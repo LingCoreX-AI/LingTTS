@@ -166,7 +166,7 @@ lingtts_engine_set_speed(e, 0.8f);
 
 ## 社区案例
 
-欢迎在 [LingCoreX 社区案例](https://github.com/LingCoreX-AI/community) 分享板卡移植、应用等方案。
+[欢迎分享板卡移植、应用等方案。](https://github.com/LingCoreX-AI/community)
 
 社区贡献：[UNIHIKER K10 全离线语音参数问答](https://github.com/LingCoreX-AI/community/blob/main/cases/unihiker-k10.md)，由 [rockets-cn](https://github.com/rockets-cn) 分享。案例页保留原项目与技术讨论链接。
 
