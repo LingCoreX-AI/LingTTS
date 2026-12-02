@@ -164,6 +164,12 @@ lingtts_engine_set_speed(e, 0.8f);
 - 中文资源不支持整句英文；使用英语请成套更换资源。暂不支持混合朗读、SSML 和情感控制。
 - 多音字、专名及型号编号可能读错。
 
+## 社区案例
+
+欢迎在 [LingCoreX 社区案例](https://github.com/LingCoreX-AI/community) 分享板卡移植、应用和 LingASR＋LingTTS 组合方案。
+
+社区贡献：[UNIHIKER K10 全离线语音参数问答](https://github.com/LingCoreX-AI/community/blob/main/cases/unihiker-k10.md)，由 [rockets-cn](https://github.com/rockets-cn) 分享。案例页保留原项目与技术讨论链接。
+
 ## 授权
 
 | 内容 | 许可 |

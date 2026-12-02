@@ -106,6 +106,12 @@ The examples and integration files are in this repository. The precompiled compo
 - Chinese resources do not speak full English sentences; load the separate English resources. Mixed-language speech, SSML and emotion controls are unsupported.
 - Polyphonic characters, names and model numbers may be mispronounced.
 
+## Community projects
+
+Explore [LingCoreX Community](https://github.com/LingCoreX-AI/community) for board ports, applications and combined LingASR + LingTTS projects, or share your own.
+
+Community contribution: [fully offline voice Q&A about UNIHIKER K10 device specifications](https://github.com/LingCoreX-AI/community/blob/main/cases/unihiker-k10.md), shared by [rockets-cn](https://github.com/rockets-cn). The case links to the upstream project and technical discussion.
+
 ## License
 
 Examples, public headers and integration files use the [MIT license](licenses/MIT.txt). The precompiled engine, model, dictionary and demo firmware use the separate [LingTTS Community License 1.0](licenses/LingTTS-Community-License-1.0.md). The core and model are not open-source software. Personal projects, education, and internal company R&D, testing and prototypes are free; commercial deployment requires written authorization. Contact service@lingcorex.cn.
