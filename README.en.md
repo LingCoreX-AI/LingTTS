@@ -6,13 +6,13 @@ LingTTS is a neural text-to-speech model for offline Chinese and English speech 
 
 **Chinese samples:** [short sample](samples/mandarin-short.wav) · [short story](samples/mandarin-story.wav) · [type and synthesize your own text](https://edge.lingcorex.cn/#listen). The Chinese WAV samples are from a previous LingTTS Voice A release. The online demo runs a separately deployed PC build; use board measurements below for device performance.
 
-## What's new in 0.4.0
+## What's new in 0.5.0
 
-- **Improved Mandarin prosody:** more natural pauses, rhythm and phrasing.
-- **30% fewer polyphonic-character and tone errors.**
-- **Smaller SDK package:** omit the optional full dictionary and retain the matching default dictionary.
+- **Improved Mandarin pronunciation:** frontend 1.0.2 refines context-sensitive readings for common polyphonic characters, grammatical constructions and conversational neutral tones.
+- **Smaller SDK:** remove unused modules and redundant license files.
+- **Consistent resource packages:** unify the directory layout, version labels and instructions for Mandarin Voices A/B and American English Voice A.
 
-[Release notes](releases/v0.4.0.md) · [Download SDK and demo firmware](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0)
+[Release notes](releases/v0.5.0.md) · [Download SDK and demo firmware](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0)
 
 ## Offline Chinese and English speech synthesis on ESP32-S3
 
@@ -25,7 +25,7 @@ Synthesizes Mandarin stories, short passages, instructions and device informatio
 **Listen first:** [Chinese short sample](samples/mandarin-short.wav) · [Chinese story](samples/mandarin-story.wav) · [type Chinese text online](https://edge.lingcorex.cn/#listen). The Mandarin WAV samples are from a previous version; the online demo runs a separately deployed PC build.
 
 - **Resources:** 1.83 MB per voice model, or about 2.38 MB including the trimmed dictionary.
-- **Board speed:** hello RTF **0.416–0.439 with PSRAM**, measured on three sentences with this release on ESP32-S3 N16R8.
+- **Board speed:** approximately 0.42 RTF with PSRAM on ESP32-S3 N16R8 for the Mandarin hello example.
 - **Voices:** Mandarin female A and B. Voice A is the default; Voice B is a separate model resource.
 
 ### English
@@ -35,40 +35,32 @@ Synthesizes everyday conversations, instructions, stories and short passages wit
 **Listen first:** [English short sample](samples/english-short.wav) · [English story](samples/english-story.wav). Both WAV samples were generated from text by an actual ESP32-S3.
 
 - **Resources:** 1.61 MB model plus an approximately 95 KB trimmed dictionary, about **1.71 MB** combined.
-- **Board speed:** hello RTF **0.391–0.398 with PSRAM**, measured on three sentences with this release on ESP32-S3 N16R8. A separate full-text test measured median RTF **0.580 without PSRAM**.
+- **Board speed:** approximately 0.39 RTF with PSRAM on ESP32-S3 N16R8 for the English hello example.
 - **Voice:** one American English female Voice A. Download the optional English resources and replace the model and dictionary together; hello and web_demo are shared.
 
-The two languages use different test sentences. See [board acceptance](releases/v0.4.0-validation.md) and [English resource/performance details](docs/英语资源与性能.md) for measurement scope. Lower RTF is faster; values below 1 are faster than real time.
+RTF is synthesis compute time divided by audio duration. Lower is faster; values below 1 are faster than real time. Performance depends on the text, application and memory configuration.
 
 **Offline use and licensing:** both languages synthesize locally. Examples use MIT; the core engine, models and dictionaries use the separate community license. Commercial deployment requires written authorization.
 
 If LingTTS is useful for your ESP32 or embedded speech project, consider starring the repository so you can find it again and help other developers discover it.
 
-## ESP32-S3 performance and memory
+## Specifications
 
-The measurements below are historical Chinese 0.2.0 results; see [current board acceptance](releases/v0.4.0-validation.md) for the shared SDK. The board is ESP32-S3 N16R8 at 240 MHz with ESP-IDF 5.5.6. Results depend on the application and memory configuration. RTF is synthesis time divided by generated audio duration; lower is faster.
-
-| Metric | Measured result |
-| --- | --- |
-| Audio output | 16 kHz, 16-bit mono PCM, delivered in chunks |
-| RTF | 0.42 with PSRAM / 0.48 using internal RAM, hello example including text front end; 0.53–0.54 in the Wi-Fi demo |
-| First PCM | 0.27–0.32 seconds from invocation, not speaker playback latency |
-| Memory | 2.63 MB PSRAM plus about 1 KB internal RAM, or 151 KB internal RAM without PSRAM; task stack, DMA and application memory are extra |
-| Flash | About 2.6 MB for library, one voice model and dictionary; fits within 4 MB Flash subject to application and partition needs |
-
-See the [performance details](docs/资源与性能.md) and [integration guide](docs/集成指南.md) (Chinese).
+16 kHz, 16-bit mono PCM, delivered in chunks. Mandarin model 1.1.1 and frontend 1.0.2.
+The hello example uses a 4 MB Flash layout; the web demo requires ESP32-S3 N16R8 and MAX98357A.
+See the [integration guide](docs/集成指南.md) and [resource packages](docs/资源包.md).
 
 ## Voices
 
 ### Chinese voices
 
-Two Mandarin female voices are available: **Voice A** is included in the common SDK and ready-to-flash demo; **Voice B** is distributed as `lingtts-voice-b-1.0.tar.gz` in the [v0.2.0-rc2 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.2.0-rc2).
+Two Mandarin female voices are available: **Voice A** is included in the common SDK and ready-to-flash demo; **Voice B** is distributed as `lingtts-resources-zh-CN-female-b-0.5.0-community.tar.gz` in the [v0.5.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0).
 
 Voice B is a complete model; replace the model resource as described in the [integration guide](docs/集成指南.md). The demo defaults to Chinese Voice A. Keeping both Chinese voices requires an extra model partition, and switching requires recreating the engine.
 
 ### English voice
 
-One **American English female Voice A** is available, model version **1.1.0**. Download `lingtts-resources-en-US-1.1.0-community.tar.gz` from the [v0.4.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0).
+One **American English female Voice A** is available, model version **1.1.0**. Download `lingtts-resources-en-US-female-a-0.5.0-community.tar.gz` from the [v0.5.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0).
 
 Upgrade to the common SDK, then [replace the model and dictionary together](docs/英语资源切换.md). No application replacement or changes to hello/web_demo are required. English Voice A and Mandarin Voice A are separate language models. Mixed-language speech and automatic runtime management of two language packages are not supported.
 
@@ -118,10 +110,8 @@ Examples, public headers and integration files use the [MIT license](licenses/MI
 
 Report board, documentation or pronunciation issues via [GitHub Issues](../../issues), including the board, SDK version, memory configuration and relevant logs. Do not include secrets or personal information.
 
-## Speech speed (0.2.0-rc2)
+## Speech speed
 
 The hotspot demo offers 0.5–2.0× speech speed (default 1.0×). In the hello example, menuconfig → LingTTS hello → Speech speed percent accepts 50–200.
 
 Set `cfg.speed = 1.2f` before engine creation, or call `lingtts_engine_set_speed(e, 0.8f)` between utterances in the same task that calls `speak`. Speed scales predicted phoneme durations; PCM and I2S stay at 16 kHz.
-
-Board listening at all six speeds and a 30-minute continuous playback test: passed.

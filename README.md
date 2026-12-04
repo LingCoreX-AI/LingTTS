@@ -15,16 +15,16 @@ LingTTS 是一款面向端侧的神经网络语音合成模型，在 ESP32-S3 �
 
 在线试听：<https://edge.lingcorex.cn>（PC版演示，版本以演示站说明为准）
 
-当前版本 **0.4.0（社区版）**（旧版本仍可下载）。社区版免费，示例代码 MIT；核心库和模型适用独立的社区许可，见[授权](#授权)。
+当前版本 **0.5.0（社区版）**。社区版免费，示例代码 MIT；核心库和模型适用独立的社区许可，见[授权](#授权)。
 
 
-## 0.4.0 更新
+## 0.5.0 更新
 
-- **中文韵律改善**：优化停顿、节奏与顿挫，让日常表达更加自然。
-- **多音字及声调错误率降低30%**。
-- **精简 SDK 包**：移除可选的完整版词典，保留配套默认词典。
+- **中文读音优化**：升级中文前端 1.0.2，改善常见多音字、语法结构和口语轻声的上下文读音。
+- **SDK 精简**：清理未使用的模块及冗余许可文件，减小交付体积。
+- **资源包使用更统一**：重新整理中文女声 A、女声 B 和美式英语女声 A 资源包，统一目录、版本标识和使用说明。
 
-[更新说明](releases/v0.4.0.md) · [下载 SDK 和体验固件](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0)
+[更新说明](releases/v0.5.0.md) · [下载 SDK 和体验固件](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0)
 
 ## ESP32-S3 离线中英文语音合成
 
@@ -37,8 +37,8 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 **先听效果：**[中文短句](samples/mandarin-short.wav) · [中文童话](samples/mandarin-story.wav) · [在线输入中文](https://edge.lingcorex.cn/#listen)。WAV为此前版本的普通话女声A样例；在线试听运行独立部署的PC版。
 
 - **模型资源**：单音色模型 1.83 MB，模型加裁剪词典约 2.38 MB。
-- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.416～0.439（PSRAM）**，本次发布版三句实测。
-- **音色**：普通话女声 A、女声 B；默认使用中文模型1.1.1，女声B为旧版独立模型资源。
+- **板端速度**：ESP32-S3 N16R8，hello 示例约 0.42 RTF（PSRAM）。
+- **音色**：普通话女声 A、女声 B；默认使用中文模型 1.1.1、中文前端 1.0.2；女声 B 模型版本为 1.0。
 
 ### 英文
 
@@ -47,10 +47,10 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 **先听效果：**[英文短句](samples/english-short.wav) · [英文故事](samples/english-story.wav)。这两个 WAV 样例由真实 ESP32-S3 从文本合成。
 
 - **模型资源**：英语模型 1.61 MB，精简词典约 95 KB，合计约 **1.71 MB**。
-- **板端速度**：ESP32-S3 N16R8，hello 示例 RTF 为 **0.391～0.398（PSRAM）**，本次发布版三句实测；独立完整文本测试的 RTF 中位数为 **0.580（无 PSRAM）**。
+- **板端速度**：ESP32-S3 N16R8，hello 示例约 0.39 RTF（PSRAM）。
 - **音色**：一个美式英语女声 A。额外下载英语资源包，成套替换模型与词典，共用 hello 和 web_demo。
 
-两种语言的试听文本不同，速度数据用于说明各自运行情况；详情见[实机验收](releases/v0.4.0-validation.md)和[英语资源与性能](docs/英语资源与性能.md)。RTF 越小越快，小于 1 即快于实时。
+RTF 为合成计算时间与音频时长之比，越小越快，小于 1 即快于实时。具体速度随文本、应用和内存配置变化。
 
 **离线与授权：**两种语言均无需联网合成。示例代码采用 MIT 许可，核心库、模型和词典采用独立社区许可；商业部署需书面授权。
 
@@ -60,13 +60,13 @@ LingTTS 使用同一套 SDK 和推理接口，加载对应的中文或英语资�
 
 ### 中文音色
 
-提供两种普通话女声：**女声 A** 随通用 SDK 和快速体验固件提供；**女声 B** 从 [v0.2.0-rc2 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.2.0-rc2) 下载独立资源包 `lingtts-voice-b-1.0.tar.gz`。
+提供两种普通话女声：**女声 A** 随通用 SDK 和快速体验固件提供；**女声 B** 从 [v0.5.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0) 下载独立资源包 `lingtts-resources-zh-CN-female-b-0.5.0-community.tar.gz`。
 
 女声 B 是完整模型，按[集成指南](docs/集成指南.md)替换模型资源即可使用。现成体验固件默认使用中文女声 A；同时保存两种中文音色需要额外模型分区，切换时重建引擎。
 
 ### 英文音色
 
-提供一个**美式英语女声 A**，英语模型版本 **1.1.0**。从 [v0.4.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.4.0) 下载 `lingtts-resources-en-US-1.1.0-community.tar.gz`。
+提供一个**美式英语女声 A**，英语模型版本 **1.1.0**。从 [v0.5.0 Release](https://github.com/LingCoreX-AI/LingTTS/releases/tag/v0.5.0) 下载 `lingtts-resources-en-US-female-a-0.5.0-community.tar.gz`。
 
 升级到通用 SDK 后，按[英语资源切换](docs/英语资源切换.md)成套替换模型和词典，无需更换应用或修改 hello / web_demo。英语女声 A 与中文女声 A 是不同的语言模型；当前不支持中英混合朗读或运行时双语言包自动管理。
 
@@ -129,7 +129,7 @@ void app_main(void)
 
 分区、内存配置、播放、停止和错误码见 [集成指南](docs/集成指南.md) 和 [API 参考](docs/API参考.md)。I2S DMA 建议留 400 ms 以上缓冲，示例已配好。
 
-## 语速调节（0.2.0-rc2）
+## 语速调节
 
 热点演示网页可选择 0.5～2.0 倍语速，默认 1.0 倍。hello 示例可在 menuconfig → LingTTS hello → Speech speed percent 设置 50～200。
 
@@ -141,23 +141,18 @@ lingtts_engine_set_speed(e, 0.8f);
 
 调速作用于模型预测的音素时长；输出和 I2S 始终为 16 kHz。设置影响后续朗读，请在调用 speak 的同一任务中设置。
 
-六档语速试听、30 分钟连续播放测试：通过。
 
 ## 规格
 
-下表为中文0.2.0版本的历史板测；本次中英文通用SDK的[实机验收](releases/v0.4.0-validation.md)另列。ESP32-S3 N16R8 · 240 MHz · ESP-IDF 5.5.6。
+| 项目 | 规格 |
+| --- | --- |
+| 芯片 | ESP32-S3 |
+| 输出 | 16 kHz、16 bit、单声道 PCM，回调分段输出 |
+| 默认中文资源 | 模型 1,832,308 字节，词典 551,530 字节 |
+| 语速 | 推荐 0.5～2.0 倍 |
+| 例程 | hello 默认 4 MB Flash；web_demo 使用 N16R8 + MAX98357A |
 
-| | |
-|---|---|
-| 输出 | 16 kHz · 16 bit · 单声道，PCM 通过回调分段送出 |
-| 合成速度 RTF | 0.42 / 0.48（PSRAM / 无 PSRAM，hello 示例，含文本前端）；网页演示开着热点时 0.53–0.54 |
-| 首段音频 | 0.27–0.32 s，从调用到拿到第一段 PCM，不等于喇叭出声时间 |
-| 内存 | PSRAM 2.63 MB + 内部 RAM 约 1 KB；无 PSRAM 时用内部 RAM 151 KB。任务栈、DMA 和应用内存另计 |
-| Flash | 单音色约 2.6 MB：库 189 KB · 模型 1.83 MB · 词典 0.54 MB，可放进 4 MB Flash |
-| CPU | 单核，另一个核留给 Wi-Fi、显示和业务逻辑 |
-| 文本 | 中文、数字、日期、金额；英文只认字母和约 80 个常用词 |
-
-详细数据见 [资源与性能](docs/资源与性能.md)。
+工作区和资源配置见 [资源与性能](docs/资源与性能.md)。
 
 ## 当前局限
 

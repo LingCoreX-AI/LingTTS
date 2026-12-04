@@ -5,4 +5,3 @@ phy_init,      data, phy,     0xf000,   0x1000
 factory,       app,  factory, 0x10000,  0xE0000
 lingtts_model, data, 0x40,    0xF0000,  0x200000
 lingtts_fe,    data, 0x41,    0x2F0000, 0x10F000
-lingtts_lic,   data, 0x42,    0x3FF000, 0x1000
