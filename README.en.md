@@ -44,6 +44,21 @@ RTF is synthesis compute time divided by audio duration. Lower is faster; values
 
 If LingTTS is useful for your ESP32 or embedded speech project, consider starring the repository so you can find it again and help other developers discover it.
 
+## ESP32-P4 Port and Board Performance
+
+LingTTS has been ported to the **ESP32-P4**, and offline Chinese and English synthesis passed on-device tests. The ESP32-P4 rev 3.2 test board ran at 400 MHz with 32 MiB of PSRAM. Audio output was 16 kHz mono PCM.
+
+| Language | Memory mode | Synthesis RTF | Time to first PCM |
+| --- | --- | ---: | ---: |
+| Chinese | PSRAM | 0.373–0.388 | 184.0–208.5 ms |
+| Chinese | Internal RAM workspace | 0.497–0.545 | 254.3–278.7 ms |
+| English | PSRAM | 0.358–0.363 | 109.5–131.8 ms |
+| English | Internal RAM workspace | 0.473–0.485 | 160.5–182.1 ms |
+
+Each language and memory mode was tested on three sentences, with three runs per sentence. The table shows the range of per-sentence medians. RTF is synthesis time excluding audio callback time, divided by audio duration. Values below 1 are faster than real time. Time to first PCM is measured from the synthesis call to the first non-empty audio callback.
+
+To try LingTTS on an ESP32-P4 board, [request the P4 evaluation build on the LingCoreX website](https://edge.lingcorex.cn/lingtts/business/#contact).
+
 ## Specifications
 
 16 kHz, 16-bit mono PCM, delivered in chunks. Mandarin model 1.1.1 and frontend 1.0.2.
